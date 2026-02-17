@@ -18,9 +18,14 @@ echo       → 屏幕左下角显示半透明悬浮条
 echo       → 可拖动到任意位置
 echo       → 信息始终可见
 echo.
-echo   [3] 系统托盘版本（原版）
+echo   [3] 多托盘图标版本 ⭐ 像 iStat Menus
+echo       → 任务栏显示4个独立图标
+echo       → CPU、内存、网络、磁盘各一个
+echo       → 每个图标实时显示数据
+echo.
+echo   [4] 系统托盘版本（单图标）
 echo       → 显示在系统托盘（右下角）
-echo       → 彩色图标显示
+echo       → 单个彩色图标
 echo       → 鼠标悬停查看详情
 echo.
 echo   [0] 退出
@@ -28,7 +33,7 @@ echo.
 echo ════════════════════════════════════════════════════════════
 echo.
 
-set /p choice="请输入选项 (0-3): "
+set /p choice="请输入选项 (0-4): "
 
 if "%choice%"=="1" (
     echo.
@@ -48,7 +53,16 @@ if "%choice%"=="2" (
 
 if "%choice%"=="3" (
     echo.
-    echo 正在启动系统托盘版本...
+    echo 正在启动多托盘图标版本...
+    echo 请查看任务栏右下角，会有4个图标
+    echo.
+    python main_multi_tray.py
+    goto end
+)
+
+if "%choice%"=="4" (
+    echo.
+    echo 正在启动系统托盘版本（单图标）...
     echo.
     python main.py
     goto end
